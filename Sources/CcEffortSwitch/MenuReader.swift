@@ -56,7 +56,8 @@ enum MenuReader {
                 let role: String? = attribute(child, kAXRoleAttribute)
                 if role == kAXMenuItemRole {
                     items.append(child)
-                } else if (attribute(child, kAXTitleAttribute) as String?)?.isEmpty ?? true {
+                } else if (attribute(child, kAXTitleAttribute) as String?)?.isEmpty ?? true
+                            || (attribute(child, kAXSubroleAttribute) as String?) == "AXApplicationGroup" {
                     walk(child)
                 }
             }
